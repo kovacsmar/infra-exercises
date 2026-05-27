@@ -1,0 +1,36 @@
+# https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rest-app
+  namespace: default
+  labels:
+    app: rest-app
+spec:
+  selector:
+    matchLabels:
+      app: rest-app
+  replicas: 1
+  template:
+    metadata:
+      annotations:
+        kubectl.kubernetes.io/default-container: rest-app
+      labels:
+        app: rest-app
+    spec:
+      containers:
+        - name: rest-app
+          image: app:latest
+          imagePullPolicy: Never
+          resources:
+            requests:
+              cpu: 100m
+              memory: 100Mi
+            limits:
+              cpu: 100m
+              memory: 100Mi
+          ports:
+            - containerPort: 8080
+              name: rest-app
+          restartPolicy: OnFailure
+---
