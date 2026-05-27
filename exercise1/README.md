@@ -2,18 +2,7 @@
 
 ## Requirements
 
-Create a terraform module that does the following:
-
-- [x] Deploys a VPC with internet access
-  - [x] 4 subnets across 2 AZs
-    - [x] 2 Public subnets, designed to host a load balancer or reverse proxy
-      - [x] Can communicate directly with the internet
-    - [x] 2 private designed to host application servers
-      - [x] internet access for outbound connections.
-  - [x] Ensure that calls to the S3 API from within the VPC does not leave the AWS backbone network for security and cost reduction.
-  - [x] Create an example where you use the module.
-
-No need to actually deploy this, code is enough! Some resources required here are not included within the free tier, do not spend money! The main goal is that the terraform plan runs successfully.
+Create a terraform module for VPC with 4 subnets, 2 private and 2 public. Call it from an example.
 
 ## Structure
 
